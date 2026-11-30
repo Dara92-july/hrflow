@@ -1,0 +1,319 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum UserRole {
+  ADMIN
+  HR_MANAGER
+  EMPLOYEE
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum LeaveType {
+  ANNUAL
+  SICK
+  PERSONAL
+  MATERNITY
+  PATERNITY
+  UNPAID
+  OTHER
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ConversationType {
+  DIRECT
+  EMPLOYEE_DEPARTMENT
+  DEPARTMENT_DEPARTMENT
+  GROUP
+}
+
+// ==========================================
+// USER MODEL
+// ==========================================
+
+model User {
+  id                 String    @id @default(auto()) @map("_id") @db.ObjectId
+  email              String    @unique
+  passwordHash       String
+  role               UserRole  @default(EMPLOYEE)
+  isActive           Boolean   @default(true)
+  mustChangePassword Boolean   @default(false)
+  lastLoginAt        DateTime?
+
+  employee Employee?
+  sessions Session[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// EMPLOYEE MODEL
+// ==========================================
+
+model Employee {
+  id           String         @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String?        @unique @db.ObjectId
+  fullName     String
+  email        String         @unique
+  phone        String?
+  position     String
+  status       EmployeeStatus @default(ACTIVE)
+  dateJoined   DateTime       @default(now())
+  profileImage String?
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  departmentId String?     @db.ObjectId
+  department   Department? @relation(fields: [departmentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  headedDepartments Department[] @relation("DepartmentHead")
+
+  // Attendance relationship
+  attendanceRecords Attendance[]
+
+  // Leave relationships
+  leaveRequests         LeaveRequest[] @relation("LeaveRequester")
+  reviewedLeaveRequests LeaveRequest[] @relation("LeaveReviewer")
+
+  // Messaging relationships
+  conversationsCreated     Conversation[]            @relation("ConversationCreator")
+  conversationParticipants ConversationParticipant[] @relation("EmployeeConversationParticipant")
+  messagesSent             Message[]                 @relation("MessageSender")
+  uploadedAttachments      Attachment[]              @relation("AttachmentUploader")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([fullName])
+  @@index([departmentId])
+  @@index([status])
+}
+
+// ==========================================
+// DEPARTMENT MODEL
+// ==========================================
+
+model Department {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String?
+
+  headEmployeeId String?   @db.ObjectId
+  headEmployee   Employee? @relation("DepartmentHead", fields: [headEmployeeId], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  parentId String?      @db.ObjectId
+  parent   Department?  @relation("DepartmentHierarchy", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  children Department[] @relation("DepartmentHierarchy")
+
+  employees Employee[]
+
+  // Messaging relationship
+  conversationParticipants ConversationParticipant[] @relation("DepartmentConversationParticipant")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+  @@index([parentId])
+  @@index([headEmployeeId])
+}
+
+// ==========================================
+// ATTENDANCE MODEL
+// ==========================================
+
+model Attendance {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  employeeId String   @db.ObjectId
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  clockInAt  DateTime  @default(now())
+  clockOutAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([employeeId, clockInAt])
+  @@index([clockInAt])
+}
+
+// ==========================================
+// LEAVE REQUEST MODEL
+// ==========================================
+
+model LeaveRequest {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  employeeId String   @db.ObjectId
+  employee   Employee @relation("LeaveRequester", fields: [employeeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  leaveType LeaveType
+  startDate DateTime
+  endDate   DateTime
+  reason    String
+
+  status LeaveStatus @default(PENDING)
+
+  reviewedById String?   @db.ObjectId
+  reviewedBy   Employee? @relation("LeaveReviewer", fields: [reviewedById], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  submittedAt DateTime  @default(now())
+  reviewedAt  DateTime?
+  reviewNote  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([employeeId, status])
+  @@index([employeeId, startDate])
+  @@index([status])
+  @@index([reviewedById])
+}
+
+// ==========================================
+// CONVERSATION MODEL
+// ==========================================
+
+model Conversation {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  type ConversationType
+
+  createdByEmployeeId String   @db.ObjectId
+  createdByEmployee   Employee @relation("ConversationCreator", fields: [createdByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  lastMessageAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([type])
+  @@index([lastMessageAt])
+  @@index([createdByEmployeeId])
+}
+
+// ==========================================
+// CONVERSATION PARTICIPANT MODEL
+// ==========================================
+
+model ConversationParticipant {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  conversationId String       @db.ObjectId
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  // A participant can be an employee OR a department.
+  employeeId String?   @db.ObjectId
+  employee   Employee? @relation("EmployeeConversationParticipant", fields: [employeeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  departmentId String?     @db.ObjectId
+  department   Department? @relation("DepartmentConversationParticipant", fields: [departmentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  // Format: employee:OBJECT_ID or department:OBJECT_ID
+  participantKey String
+
+  joinedAt   DateTime  @default(now())
+  lastReadAt DateTime?
+  leftAt     DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@unique([conversationId, participantKey])
+  @@index([employeeId])
+  @@index([departmentId])
+  @@index([conversationId])
+}
+
+// ==========================================
+// MESSAGE MODEL
+// ==========================================
+
+model Message {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  conversationId String       @db.ObjectId
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  senderEmployeeId String   @db.ObjectId
+  senderEmployee   Employee @relation("MessageSender", fields: [senderEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  content     String?
+  attachments Attachment[]
+
+  editedAt  DateTime?
+  deletedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([conversationId, createdAt])
+  @@index([senderEmployeeId])
+}
+
+// ==========================================
+// ATTACHMENT MODEL
+// ==========================================
+
+model Attachment {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  messageId String  @db.ObjectId
+  message   Message @relation(fields: [messageId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  uploadedByEmployeeId String   @db.ObjectId
+  uploadedByEmployee   Employee @relation("AttachmentUploader", fields: [uploadedByEmployeeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  storageKey   String
+
+  uploadedAt DateTime @default(now())
+
+  @@index([messageId])
+  @@index([uploadedByEmployeeId])
+}
+
+// ==========================================
+// SESSION MODEL
+// ==========================================
+
+model Session {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  userId String @db.ObjectId
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Store only the SHA-256 hash of the session token.
+  tokenHash String @unique
+
+  expiresAt DateTime
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}

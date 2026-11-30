@@ -307,7 +307,7 @@ export default function AttendancePage() {
       label: "Total Employees",
       value: stats.totalEmployees,
       icon: Users,
-      color: "bg-blue-50 text-blue-600",
+      color: "bg-teal-50 text-teal-700",
     },
     {
       label: "Present Today",
@@ -325,13 +325,13 @@ export default function AttendancePage() {
       label: "Currently Clocked In",
       value: stats.currentlyClockedIn,
       icon: Clock,
-      color: "bg-purple-50 text-purple-600",
+      color: "bg-teal-50 text-teal-700",
     },
   ];
 
   if (loading && role === null) {
     return (
-      <div className="flex min-h-[400px] items-center justify-center gap-2 text-sm text-slate-500">
+      <div className="flex min-h-[400px] items-center justify-center gap-2 text-sm text-stone-500">
         <Loader2 className="animate-spin" size={22} />
         Loading attendance...
       </div>
@@ -343,10 +343,10 @@ export default function AttendancePage() {
       {/* Heading */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-stone-900">
             Attendance Management
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-stone-500">
             Monitor attendance and manage daily work hours.
           </p>
         </div>
@@ -354,7 +354,7 @@ export default function AttendancePage() {
         <button
           onClick={loadPageData}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-stone-200 bg-white px-4 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-50 disabled:opacity-50"
         >
           <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           Refresh
@@ -385,12 +385,12 @@ export default function AttendancePage() {
             return (
               <div
                 key={item.label}
-                className="rounded-xl border border-slate-200 bg-white p-5"
+                className="rounded-xl border border-stone-200 bg-white p-5"
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-slate-500">{item.label}</p>
-                    <p className="mt-2 text-2xl font-bold text-slate-900">
+                    <p className="text-sm text-stone-500">{item.label}</p>
+                    <p className="mt-2 text-2xl font-bold text-stone-900">
                       {item.value}
                     </p>
                   </div>
@@ -405,17 +405,17 @@ export default function AttendancePage() {
       )}
 
       {/* Clock in / out panel */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+      <div className="rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Clock3 className="text-blue-600" size={21} />
-              <h2 className="font-semibold text-slate-900">
+              <Clock3 className="text-teal-700" size={21} />
+              <h2 className="font-semibold text-stone-900">
                 My Attendance
               </h2>
             </div>
 
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-stone-500">
               {activeAttendance
                 ? `You clocked in at ${formatTime(activeAttendance.clockInAt)}. Remember to clock out when your workday ends.`
                 : todayRecord
@@ -430,8 +430,8 @@ export default function AttendancePage() {
                   Currently clocked in
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
-                  <span className="h-2 w-2 rounded-full bg-slate-400" />
+                <span className="inline-flex items-center gap-2 rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-600">
+                  <span className="h-2 w-2 rounded-full bg-stone-400" />
                   Not clocked in
                 </span>
               )}
@@ -442,7 +442,7 @@ export default function AttendancePage() {
             <button
               onClick={() => handleAttendanceAction("clock-in")}
               disabled={actionLoading || !!activeAttendance}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:bg-stone-300"
             >
               {actionLoading ? (
                 <Loader2 size={17} className="animate-spin" />
@@ -455,7 +455,7 @@ export default function AttendancePage() {
             <button
               onClick={() => handleAttendanceAction("clock-out")}
               disabled={actionLoading || !activeAttendance}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300"
             >
               {actionLoading ? (
                 <Loader2 size={17} className="animate-spin" />
@@ -468,24 +468,24 @@ export default function AttendancePage() {
         </div>
 
         {latestRecord && (
-          <div className="mt-5 grid grid-cols-1 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-3 border-t border-stone-100 pt-5 sm:grid-cols-3">
             <div>
-              <p className="text-xs text-slate-400">Last Clock In</p>
-              <p className="mt-1 text-sm font-medium text-slate-800">
+              <p className="text-xs text-stone-500">Last Clock In</p>
+              <p className="mt-1 text-sm font-medium text-stone-800">
                 {formatTime(latestRecord.clockInAt)}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-slate-400">Last Clock Out</p>
-              <p className="mt-1 text-sm font-medium text-slate-800">
+              <p className="text-xs text-stone-500">Last Clock Out</p>
+              <p className="mt-1 text-sm font-medium text-stone-800">
                 {formatTime(latestRecord.clockOutAt)}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-slate-400">Work Duration</p>
-              <p className="mt-1 text-sm font-medium text-slate-800">
+              <p className="text-xs text-stone-500">Work Duration</p>
+              <p className="mt-1 text-sm font-medium text-stone-800">
                 {getDuration(
                   latestRecord.clockInAt,
                   latestRecord.clockOutAt
@@ -498,35 +498,35 @@ export default function AttendancePage() {
 
       {/* Admin filters */}
       {isAdmin && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-stone-200 bg-white p-5">
           <div className="mb-4 flex items-center gap-2">
-            <Search size={18} className="text-slate-500" />
-            <h2 className="font-semibold text-slate-900">
+            <Search size={18} className="text-stone-500" />
+            <h2 className="font-semibold text-stone-900">
               Filter Attendance Records
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-600">
+              <label className="mb-1.5 block text-xs font-medium text-stone-600">
                 Employee
               </label>
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Name or email"
-                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-600">
+              <label className="mb-1.5 block text-xs font-medium text-stone-600">
                 Department
               </label>
               <select
                 value={departmentId}
                 onChange={(e) => setDepartmentId(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-stone-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
               >
                 <option value="">All departments</option>
                 {departments.map((department) => (
@@ -538,39 +538,39 @@ export default function AttendancePage() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-600">
+              <label className="mb-1.5 block text-xs font-medium text-stone-600">
                 Start Date
               </label>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-600">
+              <label className="mb-1.5 block text-xs font-medium text-stone-600">
                 End Date
               </label>
               <input
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
               />
             </div>
 
             <div className="flex items-end gap-2">
               <button
                 onClick={applyFilters}
-                className="flex-1 rounded-lg bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                className="flex-1 rounded-lg bg-teal-600 px-3 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
               >
                 Apply
               </button>
               <button
                 onClick={clearFilters}
-                className="rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                className="rounded-lg border border-stone-200 px-3 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-50"
               >
                 Clear
               </button>
@@ -580,13 +580,13 @@ export default function AttendancePage() {
       )}
 
       {/* Attendance history */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-col gap-2 border-b border-slate-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+        <div className="flex flex-col gap-2 border-b border-stone-200 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-semibold text-slate-900">
+            <h2 className="font-semibold text-stone-900">
               {isAdmin ? "Organisation Attendance" : "My Attendance History"}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-stone-500">
               {isAdmin
                 ? `${totalRecords} attendance record(s) found`
                 : "Your previous clock-in and clock-out records"}
@@ -594,31 +594,31 @@ export default function AttendancePage() {
           </div>
 
           {isAdmin && (
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-stone-500">
               Page {page} of {totalPages}
             </span>
           )}
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-500">
+          <div className="flex items-center justify-center gap-2 py-16 text-sm text-stone-500">
             <Loader2 size={20} className="animate-spin" />
             Loading records...
           </div>
         ) : attendanceToDisplay.length === 0 ? (
           <div className="py-16 text-center">
-            <CalendarDays size={36} className="mx-auto text-slate-300" />
-            <p className="mt-3 font-medium text-slate-700">
+            <CalendarDays size={36} className="mx-auto text-stone-300" />
+            <p className="mt-3 font-medium text-stone-700">
               No attendance records found
             </p>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-stone-500">
               Attendance records will appear here when employees clock in.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[750px] text-left">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-stone-50 text-xs uppercase tracking-wide text-stone-500">
                 <tr>
                   {isAdmin && (
                     <th className="px-5 py-4 font-semibold">Employee</th>
@@ -634,22 +634,22 @@ export default function AttendancePage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-stone-100">
                 {attendanceToDisplay.map((record) => (
-                  <tr key={record.id} className="hover:bg-slate-50">
+                  <tr key={record.id} className="hover:bg-stone-50">
                     {isAdmin && (
                       <td className="px-5 py-4">
-                        <p className="text-sm font-medium text-slate-900">
+                        <p className="text-sm font-medium text-stone-900">
                           {record.employee?.fullName || "Unknown employee"}
                         </p>
-                        <p className="mt-0.5 text-xs text-slate-500">
+                        <p className="mt-0.5 text-xs text-stone-500">
                           {record.employee?.email || ""}
                         </p>
                       </td>
                     )}
 
                     {isAdmin && (
-                      <td className="px-5 py-4 text-sm text-slate-600">
+                      <td className="px-5 py-4 text-sm text-stone-600">
                         <span className="inline-flex items-center gap-1.5">
                           <Building2 size={14} />
                           {record.employee?.department?.name || "Unassigned"}
@@ -657,29 +657,29 @@ export default function AttendancePage() {
                       </td>
                     )}
 
-                    <td className="px-5 py-4 text-sm text-slate-600">
+                    <td className="px-5 py-4 text-sm text-stone-600">
                       {formatDate(record.clockInAt)}
                     </td>
 
-                    <td className="px-5 py-4 text-sm font-medium text-slate-700">
+                    <td className="px-5 py-4 text-sm font-medium text-stone-700">
                       {formatTime(record.clockInAt)}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-slate-600">
+                    <td className="px-5 py-4 text-sm text-stone-600">
                       {formatTime(record.clockOutAt)}
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-slate-600">
+                    <td className="px-5 py-4 text-sm text-stone-600">
                       {getDuration(record.clockInAt, record.clockOutAt)}
                     </td>
 
                     <td className="px-5 py-4">
                       {record.clockOutAt ? (
-                        <span className="rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700">
+                        <span className="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-600">
                           Completed
                         </span>
                       ) : (
-                        <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
+                        <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
                           Clocked In
                         </span>
                       )}
@@ -693,8 +693,8 @@ export default function AttendancePage() {
 
         {/* Pagination */}
         {isAdmin && totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-100 px-5 py-4">
-            <p className="text-xs text-slate-500">
+          <div className="flex items-center justify-between border-t border-stone-100 px-5 py-4">
+            <p className="text-xs text-stone-500">
               Showing page {page} of {totalPages}
             </p>
 
@@ -702,7 +702,7 @@ export default function AttendancePage() {
               <button
                 onClick={() => setPage((current) => Math.max(1, current - 1))}
                 disabled={page === 1 || loading}
-                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+                className="rounded-lg border border-stone-200 p-2 text-stone-600 hover:bg-stone-50 disabled:opacity-40"
               >
                 <ChevronLeft size={17} />
               </button>
@@ -712,7 +712,7 @@ export default function AttendancePage() {
                   setPage((current) => Math.min(totalPages, current + 1))
                 }
                 disabled={page === totalPages || loading}
-                className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 disabled:opacity-40"
+                className="rounded-lg border border-stone-200 p-2 text-stone-600 hover:bg-stone-50 disabled:opacity-40"
               >
                 <ChevronRight size={17} />
               </button>

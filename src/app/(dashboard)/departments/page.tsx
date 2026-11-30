@@ -278,17 +278,17 @@ export default function DepartmentsPage() {
       {/* Page heading */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-stone-900">
             Departments
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-stone-500">
             Organise your workforce and manage department structures.
           </p>
         </div>
 
         <button
           onClick={openCreateForm}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700"
         >
           <Plus size={18} />
           Add Department
@@ -316,45 +316,45 @@ export default function DepartmentsPage() {
 
       {/* Statistics */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-stone-200 bg-white p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-stone-500">
                 Total Departments
               </p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+              <p className="mt-2 text-2xl font-bold text-stone-900">
                 {departments.length}
               </p>
             </div>
-            <div className="rounded-lg bg-blue-50 p-3 text-blue-600">
+            <div className="rounded-lg bg-teal-50 p-3 text-teal-700">
               <Building2 size={22} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-stone-200 bg-white p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-stone-500">
                 Assigned Employees
               </p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+              <p className="mt-2 text-2xl font-bold text-stone-900">
                 {totalEmployees}
               </p>
             </div>
-            <div className="rounded-lg bg-purple-50 p-3 text-purple-600">
+            <div className="rounded-lg bg-teal-50 p-3 text-teal-700">
               <Users size={22} />
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-stone-200 bg-white p-5">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-stone-500">
                 Unassigned Employees
               </p>
-              <p className="mt-2 text-2xl font-bold text-slate-900">
+              <p className="mt-2 text-2xl font-bold text-stone-900">
                 {employees.filter(
                   (employee) => !employee.departmentId
                 ).length}
@@ -368,13 +368,13 @@ export default function DepartmentsPage() {
       </div>
 
       {/* Department table */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-col gap-3 border-b border-slate-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+        <div className="flex flex-col gap-3 border-b border-stone-200 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-semibold text-slate-900">
+            <h2 className="font-semibold text-stone-900">
               All Departments
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-stone-500">
               View and manage your organisation's departments.
             </p>
           </div>
@@ -382,19 +382,19 @@ export default function DepartmentsPage() {
           <div className="relative w-full sm:max-w-xs">
             <Search
               size={17}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500"
             />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search departments..."
-              className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-lg border border-stone-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
             />
           </div>
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-500">
+          <div className="flex items-center justify-center gap-2 py-16 text-sm text-stone-500">
             <Loader2 className="animate-spin" size={20} />
             Loading departments...
           </div>
@@ -402,19 +402,19 @@ export default function DepartmentsPage() {
           <div className="py-16 text-center">
             <Building2
               size={36}
-              className="mx-auto text-slate-300"
+              className="mx-auto text-stone-300"
             />
-            <p className="mt-3 font-medium text-slate-700">
+            <p className="mt-3 font-medium text-stone-700">
               No departments found
             </p>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-stone-500">
               Create a department or adjust your search.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[750px] text-left">
-              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-stone-50 text-xs uppercase tracking-wide text-stone-500">
                 <tr>
                   <th className="px-5 py-4 font-semibold">Department</th>
                   <th className="px-5 py-4 font-semibold">Department Head</th>
@@ -424,44 +424,44 @@ export default function DepartmentsPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-stone-100">
                 {filteredDepartments.map((department) => (
                   <tr
                     key={department.id}
-                    className="transition hover:bg-slate-50"
+                    className="transition hover:bg-stone-50"
                   >
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="rounded-lg bg-blue-50 p-2 text-blue-600">
+                        <div className="rounded-lg bg-teal-50 p-2 text-teal-700">
                           <Building2 size={19} />
                         </div>
                         <div>
-                          <p className="font-medium text-slate-900">
+                          <p className="font-medium text-stone-900">
                             {department.name}
                           </p>
-                          <p className="mt-0.5 max-w-xs truncate text-xs text-slate-500">
+                          <p className="mt-0.5 max-w-xs truncate text-xs text-stone-500">
                             {department.description || "No description"}
                           </p>
                         </div>
                       </div>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-slate-600">
+                    <td className="px-5 py-4 text-sm text-stone-600">
                       {department.headEmployee?.fullName || (
-                        <span className="text-slate-400">
+                        <span className="text-stone-500">
                           Not assigned
                         </span>
                       )}
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-700">
                         <Users size={13} />
                         {department._count.employees}
                       </span>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-slate-600">
+                    <td className="px-5 py-4 text-sm text-stone-600">
                       {department.parent?.name || "—"}
                     </td>
 
@@ -470,7 +470,7 @@ export default function DepartmentsPage() {
                         <button
                           onClick={() => setViewingDepartment(department)}
                           title="View department"
-                          className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100"
+                          className="rounded-lg border border-stone-200 p-2 text-stone-600 hover:bg-stone-100"
                         >
                           <Search size={16} />
                         </button>
@@ -478,7 +478,7 @@ export default function DepartmentsPage() {
                         <button
                           onClick={() => openEditForm(department)}
                           title="Edit department"
-                          className="rounded-lg border border-slate-200 p-2 text-blue-600 hover:bg-blue-50"
+                          className="rounded-lg border border-stone-200 p-2 text-teal-700 hover:bg-teal-50"
                         >
                           <Pencil size={16} />
                         </button>
@@ -489,7 +489,7 @@ export default function DepartmentsPage() {
                             setDeletingDepartment(department);
                           }}
                           title="Delete department"
-                          className="rounded-lg border border-slate-200 p-2 text-red-600 hover:bg-red-50"
+                          className="rounded-lg border border-stone-200 p-2 text-red-600 hover:bg-red-50"
                         >
                           <Trash2 size={16} />
                         </button>
@@ -505,21 +505,21 @@ export default function DepartmentsPage() {
 
       {/* Create / Edit modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4">
-          <div className="my-8 w-full max-w-lg rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-stone-950/50 p-4">
+          <div className="my-8 w-full max-w-lg rounded-xl bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-stone-100 px-6 py-5">
               <div>
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="text-lg font-semibold text-stone-900">
                   {editingDepartment ? "Edit Department" : "Create Department"}
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-stone-500">
                   Enter the department information below.
                 </p>
               </div>
               <button
                 onClick={closeForm}
                 disabled={saving}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-2 text-stone-500 hover:bg-stone-100"
               >
                 <X size={20} />
               </button>
@@ -533,7 +533,7 @@ export default function DepartmentsPage() {
               )}
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                <label className="mb-1.5 block text-sm font-medium text-stone-700">
                   Department Name *
                 </label>
                 <input
@@ -545,12 +545,12 @@ export default function DepartmentsPage() {
                     setForm({ ...form, name: e.target.value })
                   }
                   placeholder="e.g. Engineering"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full rounded-lg border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                <label className="mb-1.5 block text-sm font-medium text-stone-700">
                   Description
                 </label>
                 <textarea
@@ -561,12 +561,12 @@ export default function DepartmentsPage() {
                     setForm({ ...form, description: e.target.value })
                   }
                   placeholder="What does this department do?"
-                  className="w-full resize-none rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="w-full resize-none rounded-lg border border-stone-200 px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                <label className="mb-1.5 block text-sm font-medium text-stone-700">
                   Parent Department
                 </label>
                 <div className="relative">
@@ -575,7 +575,7 @@ export default function DepartmentsPage() {
                     onChange={(e) =>
                       setForm({ ...form, parentId: e.target.value })
                     }
-                    className="w-full appearance-none rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                    className="w-full appearance-none rounded-lg border border-stone-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                   >
                     <option value="">No parent department</option>
                     {departments
@@ -591,17 +591,17 @@ export default function DepartmentsPage() {
                   </select>
                   <ChevronDown
                     size={16}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-stone-500"
                   />
                 </div>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-stone-500">
                   Optional. Places this department under another department.
                 </p>
               </div>
 
               {editingDepartment && (
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block text-sm font-medium text-stone-700">
                     Department Head
                   </label>
                   <div className="relative">
@@ -613,7 +613,7 @@ export default function DepartmentsPage() {
                           headEmployeeId: e.target.value,
                         })
                       }
-                      className="w-full appearance-none rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                      className="w-full appearance-none rounded-lg border border-stone-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                     >
                       <option value="">No department head</option>
                       {formHeadEmployees.map((employee) => (
@@ -624,29 +624,29 @@ export default function DepartmentsPage() {
                     </select>
                     <ChevronDown
                       size={16}
-                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-stone-500"
                     />
                   </div>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-stone-500">
                     Only active employees already assigned to this department
                     can be selected.
                   </p>
                 </div>
               )}
 
-              <div className="flex justify-end gap-3 border-t border-slate-100 pt-5">
+              <div className="flex justify-end gap-3 border-t border-stone-100 pt-5">
                 <button
                   type="button"
                   onClick={closeForm}
                   disabled={saving}
-                  className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                  className="rounded-lg border border-stone-200 px-4 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving && <Loader2 size={16} className="animate-spin" />}
                   {saving
@@ -663,20 +663,20 @@ export default function DepartmentsPage() {
 
       {/* View department modal */}
       {viewingDepartment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4">
-          <div className="my-8 w-full max-w-lg rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-stone-950/50 p-4">
+          <div className="my-8 w-full max-w-lg rounded-xl bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-stone-100 px-6 py-5">
               <div>
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="text-lg font-semibold text-stone-900">
                   {viewingDepartment.name}
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-stone-500">
                   Department details and assigned employees
                 </p>
               </div>
               <button
                 onClick={() => setViewingDepartment(null)}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-2 text-stone-500 hover:bg-stone-100"
               >
                 <X size={20} />
               </button>
@@ -684,48 +684,48 @@ export default function DepartmentsPage() {
 
             <div className="space-y-5 p-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
                   Description
                 </p>
-                <p className="mt-1 text-sm text-slate-700">
+                <p className="mt-1 text-sm text-stone-700">
                   {viewingDepartment.description || "No description provided."}
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-lg bg-slate-50 p-3">
-                  <p className="text-xs text-slate-500">Employees</p>
-                  <p className="mt-1 text-xl font-bold text-slate-900">
+                <div className="rounded-lg bg-stone-50 p-3">
+                  <p className="text-xs text-stone-500">Employees</p>
+                  <p className="mt-1 text-xl font-bold text-stone-900">
                     {viewingDepartment._count.employees}
                   </p>
                 </div>
-                <div className="rounded-lg bg-slate-50 p-3">
-                  <p className="text-xs text-slate-500">Sub-departments</p>
-                  <p className="mt-1 text-xl font-bold text-slate-900">
+                <div className="rounded-lg bg-stone-50 p-3">
+                  <p className="text-xs text-stone-500">Sub-departments</p>
+                  <p className="mt-1 text-xl font-bold text-stone-900">
                     {viewingDepartment._count.children}
                   </p>
                 </div>
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-semibold text-slate-800">
+                <p className="mb-2 text-sm font-semibold text-stone-800">
                   Department Head
                 </p>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-stone-600">
                   {viewingDepartment.headEmployee?.fullName ||
                     "No department head assigned"}
                 </p>
               </div>
 
               <div>
-                <p className="mb-2 text-sm font-semibold text-slate-800">
+                <p className="mb-2 text-sm font-semibold text-stone-800">
                   Assigned Employees
                 </p>
                 {employees.filter(
                   (employee) =>
                     employee.departmentId === viewingDepartment.id
                 ).length === 0 ? (
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-stone-500">
                     No employees assigned yet.
                   </p>
                 ) : (
@@ -738,13 +738,13 @@ export default function DepartmentsPage() {
                       .map((employee) => (
                         <div
                           key={employee.id}
-                          className="flex items-center justify-between rounded-lg border border-slate-100 p-3"
+                          className="flex items-center justify-between rounded-lg border border-stone-100 p-3"
                         >
                           <div>
-                            <p className="text-sm font-medium text-slate-800">
+                            <p className="text-sm font-medium text-stone-800">
                               {employee.fullName}
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-stone-500">
                               {employee.position}
                             </p>
                           </div>
@@ -752,7 +752,7 @@ export default function DepartmentsPage() {
                             className={`rounded-full px-2 py-1 text-xs font-medium ${
                               employee.status === "ACTIVE"
                                 ? "bg-green-50 text-green-700"
-                                : "bg-slate-100 text-slate-500"
+                                : "bg-stone-100 text-stone-500"
                             }`}
                           >
                             {employee.status}
@@ -763,10 +763,10 @@ export default function DepartmentsPage() {
                 )}
               </div>
 
-              <div className="flex justify-end border-t border-slate-100 pt-4">
+              <div className="flex justify-end border-t border-stone-100 pt-4">
                 <button
                   onClick={() => setViewingDepartment(null)}
-                  className="rounded-lg bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200"
+                  className="rounded-lg bg-stone-100 px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-200"
                 >
                   Close
                 </button>
@@ -778,19 +778,19 @@ export default function DepartmentsPage() {
 
       {/* Delete confirmation modal */}
       {deletingDepartment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4">
+          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600">
               <Trash2 size={22} />
             </div>
 
-            <h2 className="mt-4 text-lg font-semibold text-slate-900">
+            <h2 className="mt-4 text-lg font-semibold text-stone-900">
               Delete Department?
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-slate-500">
+            <p className="mt-2 text-sm leading-6 text-stone-500">
               Are you sure you want to delete{" "}
-              <strong className="text-slate-800">
+              <strong className="text-stone-800">
                 {deletingDepartment.name}
               </strong>
               ? This action cannot be undone. Departments with assigned
@@ -801,7 +801,7 @@ export default function DepartmentsPage() {
               <button
                 onClick={() => setDeletingDepartment(null)}
                 disabled={deleting}
-                className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                className="rounded-lg border border-stone-200 px-4 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-50"
               >
                 Cancel
               </button>

@@ -107,26 +107,26 @@ export default function AppSidebar({
         <button
           aria-label="Close sidebar"
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-slate-950/40 lg:hidden"
+          className="fixed inset-0 z-40 bg-stone-950/40 lg:hidden"
         />
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-stone-200 bg-white transition-transform duration-300 lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex h-20 items-center justify-between border-b border-slate-100 px-6">
+        <div className="flex h-20 items-center justify-between border-b border-stone-200 px-6">
           <Link href="/dashboard" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-white">
               <BriefcaseBusiness size={22} />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-slate-900">
+              <h1 className="text-xl font-bold tracking-tight text-stone-900">
                 HRFlow
               </h1>
-              <p className="text-[10px] font-semibold uppercase tracking-[2px] text-slate-400">
+              <p className="text-[10px] font-semibold uppercase tracking-[2px] text-stone-500">
                 Workforce platform
               </p>
             </div>
@@ -147,7 +147,7 @@ export default function AppSidebar({
 
             return (
               <div key={group.label}>
-                <p className="mb-3 px-3 text-[10px] font-bold tracking-[1.5px] text-slate-400">
+                <p className="mb-3 px-3 text-[10px] font-bold tracking-[1.5px] text-stone-500">
                   {group.label}
                 </p>
 
@@ -164,10 +164,10 @@ export default function AppSidebar({
                         key={item.href}
                         href={item.href}
                         onClick={onClose}
-                        className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
+                        className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 ${
                           active
-                            ? "bg-blue-50 text-blue-700"
-                            : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                            ? "bg-teal-50 font-semibold text-teal-700"
+                            : "text-stone-500 hover:bg-stone-100 hover:text-stone-900"
                         }`}
                       >
                         <Icon size={19} strokeWidth={1.8} />
@@ -181,16 +181,16 @@ export default function AppSidebar({
           })}
         </nav>
 
-        <div className="border-t border-slate-100 p-4">
+        <div className="border-t border-stone-200 p-4">
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-stone-500 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
           >
             <LogOut size={19} />
             Sign out
           </button>
 
-          <p className="mt-3 px-3 text-[11px] text-slate-400">
+          <p className="mt-3 px-3 text-[11px] text-stone-500">
             HRFlow © 2026
           </p>
         </div>

@@ -43,7 +43,7 @@ const statCards = [
     key: "totalEmployees",
     label: "Total Employees",
     icon: Users,
-    color: "blue",
+    color: "teal",
   },
   {
     key: "presentToday",
@@ -67,16 +67,15 @@ const statCards = [
     key: "totalDepartments",
     label: "Departments",
     icon: Building2,
-    color: "violet",
+    color: "teal",
   },
 ] as const;
 
 const colorStyles: Record<string, string> = {
-  blue: "bg-blue-50 text-blue-600",
+  teal: "bg-teal-50 text-teal-700",
   emerald: "bg-emerald-50 text-emerald-600",
   rose: "bg-rose-50 text-rose-600",
   amber: "bg-amber-50 text-amber-600",
-  violet: "bg-violet-50 text-violet-600",
 };
 
 function getLagosDate(date: string | Date) {
@@ -215,7 +214,7 @@ export default function DashboardPage() {
       label: "Attendance Records",
       value: attendanceRecords.length,
       icon: ClipboardList,
-      color: "blue",
+      color: "teal",
     },
     {
       label: "Attendance Today",
@@ -235,22 +234,22 @@ export default function DashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-medium text-blue-600">
+          <p className="text-sm font-medium text-teal-700">
             WORKSPACE OVERVIEW
           </p>
 
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
             Dashboard
           </h1>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-stone-500">
             {role === "EMPLOYEE"
               ? "Welcome! Here's an overview of your attendance."
               : "Here's an overview of your workforce today."}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-sm text-slate-500">
+        <div className="flex items-center gap-2 text-sm text-stone-500">
           <CalendarDays size={17} />
           {today}
         </div>
@@ -272,7 +271,7 @@ export default function DashboardPage() {
               return (
                 <div
                   key={card.key}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="rounded-xl border border-stone-200 bg-white p-5 transition hover:border-stone-300"
                 >
                   <div className="flex items-center justify-between">
                     <div
@@ -281,16 +280,16 @@ export default function DashboardPage() {
                       <Icon size={21} />
                     </div>
 
-                    <ArrowUpRight size={18} className="text-slate-300" />
+                    <ArrowUpRight size={18} className="text-stone-300" />
                   </div>
 
-                  <p className="mt-5 text-sm font-medium text-slate-500">
+                  <p className="mt-5 text-sm font-medium text-stone-500">
                     {card.label}
                   </p>
 
-                  <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+                  <p className="mt-2 text-3xl font-bold tracking-tight text-stone-900">
                     {loading ? (
-                      <span className="inline-block h-9 w-12 animate-pulse rounded bg-slate-100" />
+                      <span className="inline-block h-9 w-12 animate-pulse rounded bg-stone-100" />
                     ) : (
                       stats[card.key]
                     )}
@@ -301,17 +300,17 @@ export default function DashboardPage() {
           </section>
 
           <section className="grid gap-5 xl:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <div className="rounded-xl border border-stone-200 bg-white p-6">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
+                <div className="rounded-xl bg-teal-50 p-3 text-teal-700">
                   <Activity size={21} />
                 </div>
 
                 <div>
-                  <h2 className="font-semibold text-slate-900">
+                  <h2 className="font-semibold text-stone-900">
                     Attendance overview
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-stone-500">
                     Today's workforce attendance
                   </p>
                 </div>
@@ -332,7 +331,7 @@ export default function DashboardPage() {
                   {
                     label: "Currently clocked in",
                     value: stats.currentlyClockedIn,
-                    color: "bg-blue-500",
+                    color: "bg-teal-500",
                   },
                 ].map((item) => {
                   const percentage =
@@ -346,15 +345,15 @@ export default function DashboardPage() {
                   return (
                     <div key={item.label}>
                       <div className="mb-2 flex justify-between text-sm">
-                        <span className="text-slate-500">
+                        <span className="text-stone-500">
                           {item.label}
                         </span>
-                        <span className="font-semibold text-slate-800">
+                        <span className="font-semibold text-stone-800">
                           {loading ? "..." : item.value}
                         </span>
                       </div>
 
-                      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-2 overflow-hidden rounded-full bg-stone-100">
                         <div
                           className={`h-full rounded-full transition-all ${item.color}`}
                           style={{ width: `${percentage}%` }}
@@ -366,13 +365,13 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl bg-slate-900 p-6 text-white">
+            <div className="flex flex-col justify-between rounded-xl bg-stone-900 p-6 text-white">
               <div>
-                <div className="mb-5 inline-flex rounded-xl bg-white/10 p-3 text-blue-300">
+                <div className="mb-5 inline-flex rounded-xl bg-white/10 p-3 text-teal-300">
                   <Building2 size={22} />
                 </div>
 
-                <p className="text-sm font-medium text-slate-400">
+                <p className="text-sm font-medium text-stone-400">
                   Organization
                 </p>
 
@@ -380,13 +379,13 @@ export default function DashboardPage() {
                   {loading ? "..." : stats.totalDepartments}
                 </h2>
 
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-stone-400">
                   Active departments in your workspace
                 </p>
               </div>
 
               <div className="mt-8 border-t border-white/10 pt-5">
-                <p className="text-sm leading-6 text-slate-400">
+                <p className="text-sm leading-6 text-stone-400">
                   Manage your employees, departments, attendance and leave
                   requests from one central workspace.
                 </p>
@@ -406,7 +405,7 @@ export default function DashboardPage() {
               return (
                 <div
                   key={card.label}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="rounded-xl border border-stone-200 bg-white p-5"
                 >
                   <div
                     className={`inline-flex rounded-xl p-3 ${colorStyles[card.color]}`}
@@ -414,11 +413,11 @@ export default function DashboardPage() {
                     <Icon size={21} />
                   </div>
 
-                  <p className="mt-5 text-sm font-medium text-slate-500">
+                  <p className="mt-5 text-sm font-medium text-stone-500">
                     {card.label}
                   </p>
 
-                  <p className="mt-2 text-2xl font-bold text-slate-900">
+                  <p className="mt-2 text-2xl font-bold text-stone-900">
                     {loading ? "..." : card.value}
                   </p>
                 </div>
@@ -426,36 +425,36 @@ export default function DashboardPage() {
             })}
           </section>
 
-          <section className="rounded-2xl border border-slate-200 bg-white p-6">
+          <section className="rounded-xl border border-stone-200 bg-white p-6">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
+              <div className="rounded-xl bg-teal-50 p-3 text-teal-700">
                 <Activity size={21} />
               </div>
 
               <div>
-                <h2 className="font-semibold text-slate-900">
+                <h2 className="font-semibold text-stone-900">
                   My Recent Attendance
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-stone-500">
                   Your personal clock-in and clock-out records
                 </p>
               </div>
             </div>
 
             {loading ? (
-              <p className="mt-6 text-sm text-slate-400">
+              <p className="mt-6 text-sm text-stone-500">
                 Loading your attendance...
               </p>
             ) : attendanceRecords.length === 0 ? (
               <div className="py-12 text-center">
                 <ClipboardList
                   size={32}
-                  className="mx-auto text-slate-300"
+                  className="mx-auto text-stone-300"
                 />
-                <p className="mt-3 font-medium text-slate-700">
+                <p className="mt-3 font-medium text-stone-700">
                   No attendance records yet
                 </p>
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-stone-500">
                   Your attendance history will appear here after you clock in.
                 </p>
               </div>
@@ -463,7 +462,7 @@ export default function DashboardPage() {
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full min-w-[500px] text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-100 text-slate-500">
+                    <tr className="border-b border-stone-100 text-stone-500">
                       <th className="px-3 py-3 font-medium">Date</th>
                       <th className="px-3 py-3 font-medium">Clock In</th>
                       <th className="px-3 py-3 font-medium">Clock Out</th>
@@ -475,17 +474,17 @@ export default function DashboardPage() {
                     {attendanceRecords.slice(0, 10).map((record) => (
                       <tr
                         key={record.id}
-                        className="border-b border-slate-50 last:border-0"
+                        className="border-b border-stone-50 last:border-0"
                       >
-                        <td className="px-3 py-4 text-slate-700">
+                        <td className="px-3 py-4 text-stone-700">
                           {formatDate(record.clockInAt)}
                         </td>
 
-                        <td className="px-3 py-4 text-slate-700">
+                        <td className="px-3 py-4 text-stone-700">
                           {formatTime(record.clockInAt)}
                         </td>
 
-                        <td className="px-3 py-4 text-slate-700">
+                        <td className="px-3 py-4 text-stone-700">
                           {record.clockOutAt
                             ? formatTime(record.clockOutAt)
                             : "—"}
@@ -495,7 +494,7 @@ export default function DashboardPage() {
                           <span
                             className={`rounded-full px-3 py-1 text-xs font-medium ${
                               record.clockOutAt
-                                ? "bg-slate-100 text-slate-600"
+                                ? "bg-stone-100 text-stone-600"
                                 : "bg-emerald-50 text-emerald-700"
                             }`}
                           >

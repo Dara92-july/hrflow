@@ -68,38 +68,38 @@ export default function ChangePasswordPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+    "w-full rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-10">
-      <div className="w-full max-w-md rounded-2xl border border-gray-100 bg-white p-7 shadow-sm sm:p-9">
-        <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+    <div className="flex min-h-screen items-center justify-center bg-stone-50 px-4 py-10">
+      <div className="w-full max-w-md rounded-xl border border-stone-200 bg-white p-7 sm:p-9">
+        <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
           <LockKeyhole size={27} />
         </div>
 
-        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-blue-600">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-teal-700">
           Account security
         </p>
 
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="text-2xl font-bold text-stone-900">
           Change your password
         </h1>
 
-        <p className="mt-2 text-sm leading-6 text-gray-500">
+        <p className="mt-2 text-sm leading-6 text-stone-500">
           For your security, you must replace your temporary password before
           accessing your HRFlow workspace.
         </p>
 
-        <div className="mt-6 flex gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-          <ShieldCheck className="mt-0.5 shrink-0 text-blue-600" size={20} />
-          <p className="text-sm leading-5 text-blue-800">
+        <div className="mt-6 flex gap-3 rounded-xl border border-teal-100 bg-teal-50 p-4">
+          <ShieldCheck className="mt-0.5 shrink-0 text-teal-700" size={20} />
+          <p className="text-sm leading-5 text-teal-800">
             Choose a strong password that you have not used before.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-7 space-y-5">
           <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
+            <label className="mb-2 block text-sm font-medium text-stone-700">
               Temporary password
             </label>
             <input
@@ -114,7 +114,7 @@ export default function ChangePasswordPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
+            <label className="mb-2 block text-sm font-medium text-stone-700">
               New password
             </label>
             <div className="relative">
@@ -131,7 +131,7 @@ export default function ChangePasswordPage() {
               <button
                 type="button"
                 onClick={() => setShowPasswords(!showPasswords)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700"
                 aria-label={showPasswords ? "Hide passwords" : "Show passwords"}
               >
                 {showPasswords ? <EyeOff size={19} /> : <Eye size={19} />}
@@ -140,7 +140,7 @@ export default function ChangePasswordPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700">
+            <label className="mb-2 block text-sm font-medium text-stone-700">
               Confirm new password
             </label>
             <input
@@ -169,7 +169,7 @@ export default function ChangePasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
               <>

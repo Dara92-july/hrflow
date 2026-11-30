@@ -334,15 +334,15 @@ export default function LeavePage() {
       {/* PAGE HEADER */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-medium text-blue-600">
+          <p className="text-sm font-medium text-teal-700">
             HR MANAGEMENT
           </p>
 
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
             Leave Management
           </h1>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-stone-500">
             {isHR
               ? "Manage employee leave requests and review applications."
               : "Submit leave requests and keep track of your applications."}
@@ -355,7 +355,7 @@ export default function LeavePage() {
             setSuccess("");
             setShowRequestModal(true);
           }}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-700"
         >
           <Plus size={18} />
           Request Leave
@@ -388,7 +388,7 @@ export default function LeavePage() {
             label: "Total Requests",
             value: total,
             icon: FileText,
-            color: "blue",
+            color: "teal",
           },
           {
             label: "Pending on This Page",
@@ -412,7 +412,7 @@ export default function LeavePage() {
           const Icon = card.icon;
 
           const colors: Record<string, string> = {
-            blue: "bg-blue-50 text-blue-600",
+            teal: "bg-teal-50 text-teal-700",
             amber: "bg-amber-50 text-amber-600",
             emerald: "bg-emerald-50 text-emerald-600",
             rose: "bg-rose-50 text-rose-600",
@@ -421,7 +421,7 @@ export default function LeavePage() {
           return (
             <div
               key={card.label}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+              className="rounded-xl border border-stone-200 bg-white p-5"
             >
               <div className="flex items-center justify-between">
                 <div className={`rounded-xl p-3 ${colors[card.color]}`}>
@@ -429,11 +429,11 @@ export default function LeavePage() {
                 </div>
               </div>
 
-              <p className="mt-5 text-sm text-slate-500">
+              <p className="mt-5 text-sm text-stone-500">
                 {card.label}
               </p>
 
-              <p className="mt-2 text-3xl font-bold text-slate-900">
+              <p className="mt-2 text-3xl font-bold text-stone-900">
                 {loading ? "..." : card.value}
               </p>
             </div>
@@ -442,13 +442,13 @@ export default function LeavePage() {
       </section>
 
       {/* LEAVE REQUESTS */}
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-center">
+      <section className="overflow-hidden rounded-xl border border-stone-200 bg-white">
+        <div className="flex flex-col justify-between gap-4 border-b border-stone-100 p-5 sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-semibold text-slate-900">
+            <h2 className="font-semibold text-stone-900">
               {isHR ? "Leave Applications" : "My Leave History"}
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-stone-500">
               {isHR
                 ? "Review and manage employee leave applications."
                 : "Your submitted leave applications and their current status."}
@@ -456,14 +456,14 @@ export default function LeavePage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Search size={16} className="text-slate-400" />
+            <Search size={16} className="text-stone-500" />
             <select
               value={statusFilter}
               onChange={(event) => {
                 setStatusFilter(event.target.value);
                 setPage(1);
               }}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-blue-500"
+              className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm text-stone-700 outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
             >
               <option value="ALL">All statuses</option>
               <option value="PENDING">Pending</option>
@@ -474,7 +474,7 @@ export default function LeavePage() {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-400">
+          <div className="flex items-center justify-center gap-2 py-16 text-sm text-stone-500">
             <Loader2 size={19} className="animate-spin" />
             Loading leave requests...
           </div>
@@ -482,14 +482,14 @@ export default function LeavePage() {
           <div className="py-16 text-center">
             <CalendarDays
               size={35}
-              className="mx-auto text-slate-300"
+              className="mx-auto text-stone-300"
             />
 
-            <h3 className="mt-4 font-semibold text-slate-800">
+            <h3 className="mt-4 font-semibold text-stone-800">
               No leave requests found
             </h3>
 
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-stone-500">
               {statusFilter === "ALL"
                 ? "Leave applications will appear here when submitted."
                 : `There are no ${statusFilter.toLowerCase()} leave requests.`}
@@ -499,7 +499,7 @@ export default function LeavePage() {
           <>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[850px] text-left text-sm">
-                <thead className="bg-slate-50 text-slate-500">
+                <thead className="bg-stone-50 text-stone-500">
                   <tr>
                     {isHR && (
                       <th className="px-5 py-4 font-medium">
@@ -519,32 +519,32 @@ export default function LeavePage() {
                   {requests.map((request) => (
                     <tr
                       key={request.id}
-                      className="border-t border-slate-100 transition hover:bg-slate-50/70"
+                      className="border-t border-stone-100 transition hover:bg-stone-50/70"
                     >
                       {isHR && (
                         <td className="px-5 py-4">
-                          <p className="font-semibold text-slate-800">
+                          <p className="font-semibold text-stone-800">
                             {request.employee.fullName}
                           </p>
-                          <p className="mt-1 text-xs text-slate-400">
+                          <p className="mt-1 text-xs text-stone-500">
                             {request.employee.department?.name ||
                               request.employee.email}
                           </p>
                         </td>
                       )}
 
-                      <td className="px-5 py-4 font-medium text-slate-700">
+                      <td className="px-5 py-4 font-medium text-stone-700">
                         {getLeaveLabel(request.leaveType)}
                       </td>
 
-                      <td className="px-5 py-4 text-slate-600">
+                      <td className="px-5 py-4 text-stone-600">
                         <p>{formatDate(request.startDate)}</p>
-                        <p className="mt-1 text-xs text-slate-400">
+                        <p className="mt-1 text-xs text-stone-500">
                           to {formatDate(request.endDate)}
                         </p>
                       </td>
 
-                      <td className="px-5 py-4 text-slate-600">
+                      <td className="px-5 py-4 text-stone-600">
                         {calculateDays(
                           request.startDate,
                           request.endDate
@@ -552,7 +552,7 @@ export default function LeavePage() {
                         days
                       </td>
 
-                      <td className="px-5 py-4 text-slate-500">
+                      <td className="px-5 py-4 text-stone-500">
                         {formatDate(request.submittedAt)}
                       </td>
 
@@ -572,7 +572,7 @@ export default function LeavePage() {
                               request.employee.id ===
                               undefined
                             }
-                            className="inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
+                            className="inline-flex items-center gap-2 rounded-lg bg-teal-50 px-3 py-2 text-xs font-semibold text-teal-700 transition hover:bg-teal-100"
                           >
                             <Eye size={15} />
                             Review
@@ -580,7 +580,7 @@ export default function LeavePage() {
                         ) : (
                           <button
                             onClick={() => setSelectedRequest(request)}
-                            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
+                            className="inline-flex items-center gap-2 rounded-lg border border-stone-200 px-3 py-2 text-xs font-semibold text-stone-600 transition hover:bg-stone-50"
                           >
                             <Eye size={15} />
                             Details
@@ -594,8 +594,8 @@ export default function LeavePage() {
             </div>
 
             {/* PAGINATION */}
-            <div className="flex flex-col justify-between gap-3 border-t border-slate-100 px-5 py-4 sm:flex-row sm:items-center">
-              <p className="text-xs text-slate-500">
+            <div className="flex flex-col justify-between gap-3 border-t border-stone-100 px-5 py-4 sm:flex-row sm:items-center">
+              <p className="text-xs text-stone-500">
                 Showing {requests.length} of {total} requests
               </p>
 
@@ -603,19 +603,19 @@ export default function LeavePage() {
                 <button
                   disabled={page <= 1}
                   onClick={() => setPage((current) => current - 1)}
-                  className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-lg border border-stone-200 p-2 text-stone-600 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronLeft size={17} />
                 </button>
 
-                <span className="text-sm text-slate-600">
+                <span className="text-sm text-stone-600">
                   Page {page} of {totalPages}
                 </span>
 
                 <button
                   disabled={page >= totalPages}
                   onClick={() => setPage((current) => current + 1)}
-                  className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-lg border border-stone-200 p-2 text-stone-600 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronRight size={17} />
                 </button>
@@ -627,21 +627,21 @@ export default function LeavePage() {
 
       {/* REQUEST LEAVE MODAL */}
       {showRequestModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 p-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-stone-100 p-5">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-stone-900">
                   Submit Leave Request
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-stone-500">
                   Provide the details of your leave application.
                 </p>
               </div>
 
               <button
                 onClick={() => setShowRequestModal(false)}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-2 text-stone-500 hover:bg-stone-100"
               >
                 <X size={20} />
               </button>
@@ -649,7 +649,7 @@ export default function LeavePage() {
 
             <form onSubmit={handleSubmitLeave} className="space-y-5 p-5">
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
+                <label className="mb-2 block text-sm font-medium text-stone-700">
                   Leave Type
                 </label>
 
@@ -662,7 +662,7 @@ export default function LeavePage() {
                       leaveType: event.target.value as LeaveType,
                     })
                   }
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
+                  className="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                 >
                   {leaveTypes.map((type) => (
                     <option key={type.value} value={type.value}>
@@ -674,7 +674,7 @@ export default function LeavePage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700">
+                  <label className="mb-2 block text-sm font-medium text-stone-700">
                     Start Date
                   </label>
 
@@ -691,12 +691,12 @@ export default function LeavePage() {
                         startDate: event.target.value,
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-stone-200 px-3 py-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700">
+                  <label className="mb-2 block text-sm font-medium text-stone-700">
                     End Date
                   </label>
 
@@ -716,20 +716,20 @@ export default function LeavePage() {
                         endDate: event.target.value,
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-stone-200 px-3 py-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                   />
                 </div>
               </div>
 
               {form.startDate && form.endDate && (
-                <p className="text-xs font-medium text-blue-600">
+                <p className="text-xs font-medium text-teal-700">
                   Duration:{" "}
                   {calculateDays(form.startDate, form.endDate)} day(s)
                 </p>
               )}
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
+                <label className="mb-2 block text-sm font-medium text-stone-700">
                   Reason for Leave
                 </label>
 
@@ -746,19 +746,19 @@ export default function LeavePage() {
                     })
                   }
                   placeholder="Explain why you are requesting this leave..."
-                  className="w-full resize-none rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
+                  className="w-full resize-none rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                 />
 
-                <p className="mt-1 text-right text-xs text-slate-400">
+                <p className="mt-1 text-right text-xs text-stone-500">
                   {form.reason.length}/1000
                 </p>
               </div>
 
-              <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
+              <div className="flex justify-end gap-3 border-t border-stone-100 pt-4">
                 <button
                   type="button"
                   onClick={() => setShowRequestModal(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                  className="rounded-xl border border-stone-200 px-4 py-3 text-sm font-semibold text-stone-600 hover:bg-stone-50"
                 >
                   Cancel
                 </button>
@@ -771,7 +771,7 @@ export default function LeavePage() {
                     !form.endDate ||
                     form.endDate < form.startDate
                   }
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {submitting && (
                     <Loader2 size={16} className="animate-spin" />
@@ -786,47 +786,47 @@ export default function LeavePage() {
 
       {/* REVIEW MODAL */}
       {showReviewModal && selectedRequest && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 p-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-stone-100 p-5">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-bold text-stone-900">
                   Review Leave Request
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-stone-500">
                   Review the employee's application.
                 </p>
               </div>
 
               <button
                 onClick={() => setShowReviewModal(false)}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-2 text-stone-500 hover:bg-stone-100"
               >
                 <X size={20} />
               </button>
             </div>
 
             <form onSubmit={handleReviewLeave} className="space-y-5 p-5">
-              <div className="rounded-xl bg-slate-50 p-4">
-                <p className="font-semibold text-slate-900">
+              <div className="rounded-xl bg-stone-50 p-4">
+                <p className="font-semibold text-stone-900">
                   {selectedRequest.employee.fullName}
                 </p>
 
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-stone-500">
                   {selectedRequest.employee.email}
                 </p>
 
                 <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                   <div>
-                    <p className="text-xs text-slate-400">Leave Type</p>
-                    <p className="mt-1 font-medium text-slate-700">
+                    <p className="text-xs text-stone-500">Leave Type</p>
+                    <p className="mt-1 font-medium text-stone-700">
                       {getLeaveLabel(selectedRequest.leaveType)}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs text-slate-400">Duration</p>
-                    <p className="mt-1 font-medium text-slate-700">
+                    <p className="text-xs text-stone-500">Duration</p>
+                    <p className="mt-1 font-medium text-stone-700">
                       {calculateDays(
                         selectedRequest.startDate,
                         selectedRequest.endDate
@@ -836,30 +836,30 @@ export default function LeavePage() {
                   </div>
 
                   <div>
-                    <p className="text-xs text-slate-400">Start Date</p>
-                    <p className="mt-1 font-medium text-slate-700">
+                    <p className="text-xs text-stone-500">Start Date</p>
+                    <p className="mt-1 font-medium text-stone-700">
                       {formatDate(selectedRequest.startDate)}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs text-slate-400">End Date</p>
-                    <p className="mt-1 font-medium text-slate-700">
+                    <p className="text-xs text-stone-500">End Date</p>
+                    <p className="mt-1 font-medium text-stone-700">
                       {formatDate(selectedRequest.endDate)}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 border-t border-slate-200 pt-3">
-                  <p className="text-xs text-slate-400">Reason</p>
-                  <p className="mt-1 text-sm leading-6 text-slate-700">
+                <div className="mt-4 border-t border-stone-200 pt-3">
+                  <p className="text-xs text-stone-500">Reason</p>
+                  <p className="mt-1 text-sm leading-6 text-stone-700">
                     {selectedRequest.reason}
                   </p>
                 </div>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
+                <label className="mb-2 block text-sm font-medium text-stone-700">
                   Decision
                 </label>
 
@@ -873,7 +873,7 @@ export default function LeavePage() {
                         | "REJECTED",
                     })
                   }
-                  className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
+                  className="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                 >
                   <option value="APPROVED">Approve Request</option>
                   <option value="REJECTED">Reject Request</option>
@@ -881,7 +881,7 @@ export default function LeavePage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700">
+                <label className="mb-2 block text-sm font-medium text-stone-700">
                   Review Note (Optional)
                 </label>
 
@@ -896,15 +896,15 @@ export default function LeavePage() {
                     })
                   }
                   placeholder="Add a note for the employee..."
-                  className="w-full resize-none rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-blue-500"
+                  className="w-full resize-none rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
+              <div className="flex justify-end gap-3 border-t border-stone-100 pt-4">
                 <button
                   type="button"
                   onClick={() => setShowReviewModal(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                  className="rounded-xl border border-stone-200 px-4 py-3 text-sm font-semibold text-stone-600 hover:bg-stone-50"
                 >
                   Cancel
                 </button>
@@ -933,16 +933,16 @@ export default function LeavePage() {
 
       {/* REQUEST DETAILS MODAL */}
       {selectedRequest && !showReviewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 p-5">
-              <h2 className="font-bold text-slate-900">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4">
+          <div className="w-full max-w-lg rounded-xl bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-stone-100 p-5">
+              <h2 className="font-bold text-stone-900">
                 Leave Request Details
               </h2>
 
               <button
                 onClick={() => setSelectedRequest(null)}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-2 text-stone-500 hover:bg-stone-100"
               >
                 <X size={20} />
               </button>
@@ -950,36 +950,36 @@ export default function LeavePage() {
 
             <div className="space-y-4 p-5 text-sm">
               <div>
-                <p className="text-xs text-slate-400">Employee</p>
-                <p className="mt-1 font-semibold text-slate-800">
+                <p className="text-xs text-stone-500">Employee</p>
+                <p className="mt-1 font-semibold text-stone-800">
                   {selectedRequest.employee.fullName}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-slate-400">Leave Type</p>
-                <p className="mt-1 font-medium text-slate-800">
+                <p className="text-xs text-stone-500">Leave Type</p>
+                <p className="mt-1 font-medium text-stone-800">
                   {getLeaveLabel(selectedRequest.leaveType)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-slate-400">Dates</p>
-                <p className="mt-1 font-medium text-slate-800">
+                <p className="text-xs text-stone-500">Dates</p>
+                <p className="mt-1 font-medium text-stone-800">
                   {formatDate(selectedRequest.startDate)} –{" "}
                   {formatDate(selectedRequest.endDate)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-slate-400">Reason</p>
-                <p className="mt-1 leading-6 text-slate-700">
+                <p className="text-xs text-stone-500">Reason</p>
+                <p className="mt-1 leading-6 text-stone-700">
                   {selectedRequest.reason}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-slate-400">Status</p>
+                <p className="text-xs text-stone-500">Status</p>
                 <span
                   className={`mt-2 inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusStyles[selectedRequest.status]}`}
                 >
@@ -989,19 +989,19 @@ export default function LeavePage() {
 
               {selectedRequest.reviewedBy && (
                 <div>
-                  <p className="text-xs text-slate-400">Reviewed By</p>
-                  <p className="mt-1 text-slate-700">
+                  <p className="text-xs text-stone-500">Reviewed By</p>
+                  <p className="mt-1 text-stone-700">
                     {selectedRequest.reviewedBy.fullName}
                   </p>
                 </div>
               )}
 
               {selectedRequest.reviewNote && (
-                <div className="rounded-xl bg-slate-50 p-4">
-                  <p className="text-xs font-medium text-slate-500">
+                <div className="rounded-xl bg-stone-50 p-4">
+                  <p className="text-xs font-medium text-stone-500">
                     Review Note
                   </p>
-                  <p className="mt-1 leading-6 text-slate-700">
+                  <p className="mt-1 leading-6 text-stone-700">
                     {selectedRequest.reviewNote}
                   </p>
                 </div>

@@ -360,7 +360,7 @@ export default function MessagesPage() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="animate-spin text-blue-600" size={32} />
+        <Loader2 className="animate-spin text-teal-700" size={32} />
       </div>
     );
   }
@@ -368,10 +368,10 @@ export default function MessagesPage() {
   return (
     <div className="flex h-[calc(100vh-120px)] min-h-[600px] flex-col gap-5">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+        <h1 className="text-2xl font-bold text-stone-900 dark:text-white">
           Messages
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
           Communicate with colleagues and departments.
         </p>
       </div>
@@ -385,15 +385,15 @@ export default function MessagesPage() {
         </div>
       )}
 
-      <div className="flex min-h-0 flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex min-h-0 flex-1 overflow-hidden rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
         <aside
-          className={`w-full flex-shrink-0 flex-col border-r border-slate-200 dark:border-slate-800 md:flex md:w-[340px] ${
+          className={`w-full flex-shrink-0 flex-col border-r border-stone-200 dark:border-stone-800 md:flex md:w-[340px] ${
             selectedConversation ? "hidden" : "flex"
           }`}
         >
-          <div className="border-b border-slate-200 p-4 dark:border-slate-800">
+          <div className="border-b border-stone-200 p-4 dark:border-stone-800">
             <div className="flex items-center justify-between">
-              <h2 className="font-semibold text-slate-900 dark:text-white">
+              <h2 className="font-semibold text-stone-900 dark:text-white">
                 Conversations
               </h2>
 
@@ -402,7 +402,7 @@ export default function MessagesPage() {
                   setError("");
                   setShowNewConversation(true);
                 }}
-                className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+                className="flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-2 text-sm font-medium text-white transition hover:bg-teal-700"
               >
                 <Plus size={16} />
                 New
@@ -412,13 +412,13 @@ export default function MessagesPage() {
             <div className="relative mt-4">
               <Search
                 size={17}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500"
               />
               <input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search conversations..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="w-full rounded-xl border border-stone-200 bg-white py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
               />
             </div>
           </div>
@@ -428,12 +428,12 @@ export default function MessagesPage() {
               <div className="px-5 py-12 text-center">
                 <MessageCircle
                   size={32}
-                  className="mx-auto text-slate-300"
+                  className="mx-auto text-stone-300"
                 />
-                <p className="mt-3 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <p className="mt-3 text-sm font-medium text-stone-600 dark:text-stone-300">
                   No conversations yet
                 </p>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-stone-500">
                   Start a conversation with a colleague.
                 </p>
               </div>
@@ -445,22 +445,22 @@ export default function MessagesPage() {
                   <button
                     key={conversation.id}
                     onClick={() => openConversation(conversation)}
-                    className={`flex w-full items-start gap-3 border-b border-slate-100 px-4 py-4 text-left transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60 ${
+                    className={`flex w-full items-start gap-3 border-b border-stone-100 px-4 py-4 text-left transition hover:bg-stone-50 dark:border-stone-800 dark:hover:bg-stone-800/60 ${
                       selectedConversation?.id === conversation.id
-                        ? "bg-blue-50 dark:bg-blue-950/30"
+                        ? "bg-teal-50 dark:bg-teal-950/30"
                         : ""
                     }`}
                   >
-                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">
                       {getConversationIcon(conversation)}
                     </div>
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                        <p className="truncate text-sm font-semibold text-stone-900 dark:text-white">
                           {getConversationName(conversation)}
                         </p>
-                        <span className="flex-shrink-0 text-[11px] text-slate-400">
+                        <span className="flex-shrink-0 text-[11px] text-stone-500">
                           {formatDate(
                             conversation.lastMessageAt ||
                               lastMessage?.createdAt ||
@@ -469,7 +469,7 @@ export default function MessagesPage() {
                         </span>
                       </div>
 
-                      <p className="mt-1 truncate text-xs text-slate-500 dark:text-slate-400">
+                      <p className="mt-1 truncate text-xs text-stone-500 dark:text-stone-400">
                         {lastMessage?.content || "No messages yet"}
                       </p>
                     </div>
@@ -487,19 +487,19 @@ export default function MessagesPage() {
         >
           {!selectedConversation ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-300">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300">
                 <MessageCircle size={36} />
               </div>
-              <h3 className="mt-5 text-lg font-semibold text-slate-900 dark:text-white">
+              <h3 className="mt-5 text-lg font-semibold text-stone-900 dark:text-white">
                 Your messages
               </h3>
-              <p className="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-2 max-w-sm text-sm text-stone-500 dark:text-stone-400">
                 Select a conversation to view messages or start a new
                 conversation with a colleague.
               </p>
               <button
                 onClick={() => setShowNewConversation(true)}
-                className="mt-5 flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+                className="mt-5 flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-teal-700"
               >
                 <Plus size={17} />
                 Start a conversation
@@ -507,34 +507,34 @@ export default function MessagesPage() {
             </div>
           ) : (
             <>
-              <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
+              <div className="flex items-center gap-3 border-b border-stone-200 px-4 py-3.5 dark:border-stone-800">
                 <button
                   onClick={() => setSelectedConversation(null)}
-                  className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 md:hidden"
+                  className="rounded-lg p-2 text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800 md:hidden"
                   aria-label="Back to conversations"
                 >
                   <ArrowLeft size={20} />
                 </button>
 
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">
                   {getConversationIcon(selectedConversation)}
                 </div>
 
                 <div className="min-w-0">
-                  <h3 className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="truncate text-sm font-semibold text-stone-900 dark:text-white">
                     {getConversationName(selectedConversation)}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-stone-500 dark:text-stone-400">
                     {selectedConversation.type.replaceAll("_", " ")}
                   </p>
                 </div>
               </div>
 
-              <div className="flex-1 space-y-4 overflow-y-auto bg-slate-50/70 p-4 dark:bg-slate-950/30 sm:p-6">
+              <div className="flex-1 space-y-4 overflow-y-auto bg-stone-50/70 p-4 dark:bg-stone-950/30 sm:p-6">
                 {loadingMessages ? (
                   <div className="flex h-full items-center justify-center">
                     <Loader2
-                      className="animate-spin text-blue-600"
+                      className="animate-spin text-teal-700"
                       size={28}
                     />
                   </div>
@@ -542,9 +542,9 @@ export default function MessagesPage() {
                   <div className="flex h-full flex-col items-center justify-center text-center">
                     <MessageCircle
                       size={30}
-                      className="text-slate-300"
+                      className="text-stone-300"
                     />
-                    <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+                    <p className="mt-3 text-sm text-stone-500 dark:text-stone-400">
                       No messages yet. Say hello!
                     </p>
                   </div>
@@ -561,14 +561,14 @@ export default function MessagesPage() {
                         }`}
                       >
                         <div
-                          className={`max-w-[85%] rounded-2xl px-4 py-3 shadow-sm sm:max-w-[70%] ${
+                          className={`max-w-[85%] rounded-xl px-4 py-3 sm:max-w-[70%] ${
                             isMine
-                              ? "rounded-br-md bg-blue-600 text-white"
-                              : "rounded-bl-md border border-slate-200 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                              ? "rounded-br-md bg-teal-600 text-white"
+                              : "rounded-bl-md border border-stone-200 bg-white text-stone-800 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
                           }`}
                         >
                           {!isMine && (
-                            <p className="mb-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
+                            <p className="mb-1 text-xs font-semibold text-teal-700 dark:text-teal-400">
                               {message.senderEmployee.fullName}
                             </p>
                           )}
@@ -580,8 +580,8 @@ export default function MessagesPage() {
                           <p
                             className={`mt-1 text-right text-[10px] ${
                               isMine
-                                ? "text-blue-100"
-                                : "text-slate-400"
+                                ? "text-white/80"
+                                : "text-stone-500"
                             }`}
                           >
                             {formatTime(message.createdAt)}
@@ -595,7 +595,7 @@ export default function MessagesPage() {
 
               <form
                 onSubmit={sendMessage}
-                className="border-t border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4"
+                className="border-t border-stone-200 bg-white p-3 dark:border-stone-800 dark:bg-stone-900 sm:p-4"
               >
                 <div className="flex items-end gap-2">
                   <textarea
@@ -614,13 +614,13 @@ export default function MessagesPage() {
                     placeholder="Write a message..."
                     rows={1}
                     maxLength={5000}
-                    className="max-h-32 min-h-11 flex-1 resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="max-h-32 min-h-11 flex-1 resize-y rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
                   />
 
                   <button
                     type="submit"
                     disabled={!messageText.trim() || sending || loadingMessages}
-                    className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
                     aria-label="Send message"
                   >
                     {sending ? (
@@ -630,7 +630,7 @@ export default function MessagesPage() {
                     )}
                   </button>
                 </div>
-                <p className="mt-2 text-[11px] text-slate-400">
+                <p className="mt-2 text-[11px] text-stone-500">
                   Press Enter to send. Shift + Enter for a new line.
                 </p>
               </form>
@@ -640,20 +640,20 @@ export default function MessagesPage() {
       </div>
 
       {showNewConversation && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-xl dark:bg-slate-900">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white shadow-xl dark:bg-stone-900">
+            <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4 dark:border-stone-800">
               <div>
-                <h2 className="font-semibold text-slate-900 dark:text-white">
+                <h2 className="font-semibold text-stone-900 dark:text-white">
                   New conversation
                 </h2>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-stone-500">
                   Choose who you want to communicate with.
                 </p>
               </div>
               <button
                 onClick={() => setShowNewConversation(false)}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="rounded-lg p-2 text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800"
                 aria-label="Close modal"
               >
                 <X size={19} />
@@ -662,7 +662,7 @@ export default function MessagesPage() {
 
             <div className="space-y-5 p-5">
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">
+                <label className="mb-2 block text-sm font-medium text-stone-700 dark:text-stone-200">
                   Conversation type
                 </label>
                 <select
@@ -675,7 +675,7 @@ export default function MessagesPage() {
                         | "DEPARTMENT_DEPARTMENT"
                     )
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-stone-200 bg-white px-3 py-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
                 >
                   <option value="DIRECT">Direct message</option>
                   <option value="EMPLOYEE_DEPARTMENT">
@@ -689,14 +689,14 @@ export default function MessagesPage() {
 
               {conversationType === "DIRECT" ? (
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-stone-700 dark:text-stone-200">
                     Select colleague
                   </label>
 
                   <div className="relative mb-3">
                     <Search
                       size={16}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500"
                     />
                     <input
                       value={directorySearch}
@@ -704,7 +704,7 @@ export default function MessagesPage() {
                         setDirectorySearch(event.target.value)
                       }
                       placeholder="Search colleagues..."
-                      className="w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                      className="w-full rounded-xl border border-stone-200 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
                     />
                   </div>
 
@@ -716,18 +716,18 @@ export default function MessagesPage() {
                         onClick={() => setTargetEmployeeId(employee.id)}
                         className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left ${
                           targetEmployeeId === employee.id
-                            ? "border-blue-500 bg-blue-50 dark:bg-blue-950/30"
-                            : "border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+                            ? "border-teal-500 bg-teal-50 dark:bg-teal-950/30"
+                            : "border-stone-200 hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-800"
                         }`}
                       >
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-slate-600 dark:bg-slate-700 dark:text-slate-200">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-stone-100 text-sm font-semibold text-stone-600 dark:bg-stone-700 dark:text-stone-200">
                           {employee.fullName.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
+                          <p className="truncate text-sm font-medium text-stone-900 dark:text-white">
                             {employee.fullName}
                           </p>
-                          <p className="truncate text-xs text-slate-500">
+                          <p className="truncate text-xs text-stone-500">
                             {employee.position}
                             {employee.department
                               ? ` · ${employee.department.name}`
@@ -735,13 +735,13 @@ export default function MessagesPage() {
                           </p>
                         </div>
                         {targetEmployeeId === employee.id && (
-                          <Check size={18} className="text-blue-600" />
+                          <Check size={18} className="text-teal-700" />
                         )}
                       </button>
                     ))}
 
                     {filteredEmployees.length === 0 && (
-                      <p className="py-6 text-center text-sm text-slate-500">
+                      <p className="py-6 text-center text-sm text-stone-500">
                         No colleagues found.
                       </p>
                     )}
@@ -749,7 +749,7 @@ export default function MessagesPage() {
                 </div>
               ) : (
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">
+                  <label className="mb-2 block text-sm font-medium text-stone-700 dark:text-stone-200">
                     Select department
                   </label>
                   <select
@@ -757,7 +757,7 @@ export default function MessagesPage() {
                     onChange={(event) =>
                       setTargetDepartmentId(event.target.value)
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full rounded-xl border border-stone-200 bg-white px-3 py-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 dark:border-stone-700 dark:bg-stone-800 dark:text-white"
                   >
                     <option value="">Choose a department</option>
                     {departments.map((department) => (
@@ -783,11 +783,11 @@ export default function MessagesPage() {
                 </div>
               )}
 
-              <div className="flex justify-end gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+              <div className="flex justify-end gap-3 border-t border-stone-100 pt-4 dark:border-stone-800">
                 <button
                   type="button"
                   onClick={() => setShowNewConversation(false)}
-                  className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="rounded-lg border border-stone-200 px-4 py-2.5 text-sm font-medium text-stone-600 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
                 >
                   Cancel
                 </button>
@@ -799,7 +799,7 @@ export default function MessagesPage() {
                     (conversationType === "DIRECT" && !targetEmployeeId) ||
                     (conversationType !== "DIRECT" && !targetDepartmentId)
                   }
-                  className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-teal-700 disabled:opacity-50"
                 >
                   {creating && (
                     <Loader2 className="animate-spin" size={16} />
